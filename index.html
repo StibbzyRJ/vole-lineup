@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vale of Leven FC — Matchday Lineup</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ :root {
+   --navy: #0d1b2e; --navy-mid: #162540; --navy-light: #1e3358;
+   --white: #ffffff; --gold: #c9a227; --gold-light: #e8c050; --text-dim: #8aa0bb;
+ }
+ body { background: #080f1a; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 12px 10px 30px; font-family: 'Barlow', sans-serif; }
+ .card { width: 100%; max-width: 520px; background: var(--navy); border-radius: 6px; overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05); }
+ .card::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-55deg, transparent, transparent 50px, rgba(255,255,255,0.015) 50px, rgba(255,255,255,0.015) 52px); pointer-events: none; z-index: 0; }
+ .card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); z-index: 10; }
+ .header { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 14px 18px 12px; background: linear-gradient(135deg, #0a1520 0%, #162540 70%, #0d1f38 100%); border-bottom: 1px solid rgba(201,162,39,0.3); }
+ .crest { width: 68px; height: 68px; flex-shrink: 0; }
+ .crest img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+ .header-text { display: flex; flex-direction: column; gap: 1px; }
+ .header-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+ .header-title { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; line-height: 1; text-transform: uppercase; color: var(--white); }
+ .header-title span { color: var(--gold); }
+ .fixture-section { position: relative; z-index: 2; background: linear-gradient(180deg, var(--navy-mid), #162540); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 10px 16px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; }
+ .fixture-field { display: flex; flex-direction: column; gap: 2px; }
+ .fixture-field.wide { grid-column: span 2; }
+ .fixture-field.full { grid-column: span 3; }
+ .fixture-label { font-family: 'Barlow Condensed', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+ .fixture-input { background: none; border: none; border-bottom: 1px solid rgba(255,255,255,0.13); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; padding: 3px 0; width: 100%; outline: none; -webkit-appearance: none; }
+ .fixture-input::placeholder { color: rgba(255,255,255,0.18); font-weight: 400; font-size: 13px; }
+ .fixture-input:focus { border-bottom-color: var(--gold); }
+ .lineup-section { position: relative; z-index: 2; padding: 12px 16px 14px; }
+ .section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+ .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+ .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,162,39,0.4), transparent); }
+ .players-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+ .player-row { display: flex; align-items: center; gap: 7px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+ .player-row:last-child { border-bottom: none; }
+ .player-row:nth-child(8) { border-bottom: none; }
+ .player-number { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--navy-light), #0e1f38); border: 1px solid rgba(201,162,39,0.4); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+ .player-name-input { flex: 1; background: none; border: none; border-bottom: 1px solid rgba(255,255,255,0.07); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; padding: 2px 0; outline: none; text-transform: uppercase; -webkit-appearance: none; min-width: 0; width: 100%; }
+ .player-name-input::placeholder { color: rgba(255,255,255,0.12); text-transform: none; font-weight: 400; font-size: 12px; }
+ .player-name-input:focus { border-bottom-color: var(--gold-light); }
+ .divider { position: relative; z-index: 2; height: 1px; margin: 0 16px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.2), transparent); }
+ .sponsors-section { position: relative; z-index: 2; padding: 12px 16px 16px; background: linear-gradient(0deg, #0a1520, transparent); }
+ .sponsors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+ .sponsor-slot { aspect-ratio: 2/1; background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(255,255,255,0.11); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; overflow: hidden; cursor: pointer; }
+ .sponsor-slot:active { background: rgba(255,255,255,0.08); border-color: rgba(201,162,39,0.3); }
+ .sponsor-slot input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+ .sponsor-slot img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+ .sponsor-placeholder-text { font-family: 'Barlow Condensed', sans-serif; font-size: 7px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.16); text-align: center; pointer-events: none; line-height: 1.4; }
+ .sponsor-icon { font-size: 12px; opacity: 0.18; pointer-events: none; }
+ .footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; background: rgba(0,0,0,0.35); border-top: 1px solid rgba(255,255,255,0.05); }
+ .footer-club { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+ .footer-season-input { background: none; border: none; font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); text-align: right; outline: none; width: 110px; -webkit-appearance: none; }
+ .actions { display: flex; gap: 8px; padding: 10px 0 0; width: 100%; max-width: 520px; }
+ .btn { flex: 1; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 11px 12px; border: none; border-radius: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+ .btn-primary { background: var(--gold); color: var(--navy); }
+ .btn-secondary { background: rgba(255,255,255,0.07); color: #c8d4e0; border: 1px solid rgba(255,255,255,0.12); }
+ @media print { body { background: #0d1b2e; padding: 0; } .actions { display: none; } .card { box-shadow: none; max-width: 100%; border-radius: 0; } }
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+<div class="crest">
+<img src="https://i.ibb.co/WNYdnk7g/Image-13.jpg" alt="Vale of Leven FC">
+</div>
+<div class="header-text">
+<div class="header-eyebrow">Official Team Sheet</div>
+<div class="header-title">Matchday <span>Lineup</span></div>
+</div>
+</div>
+<div class="fixture-section">
+<div class="fixture-field full"><div class="fixture-label">Fixture</div><input class="fixture-input" type="text" placeholder="Home vs Away"></div>
+<div class="fixture-field wide"><div class="fixture-label">Competition</div><input class="fixture-input" type="text" placeholder="League / Cup"></div>
+<div class="fixture-field"><div class="fixture-label">Kick-Off</div><input class="fixture-input" type="text" placeholder="15:00"></div>
+<div class="fixture-field wide"><div class="fixture-label">Opposition</div><input class="fixture-input" type="text" placeholder="Club name"></div>
+<div class="fixture-field"><div class="fixture-label">Date</div><input class="fixture-input" type="text" placeholder="DD/MM/YY"></div>
+<div class="fixture-field wide"><div class="fixture-label">Venue</div><input class="fixture-input" type="text" placeholder="Ground name"></div>
+<div class="fixture-field"><div class="fixture-label">Manager</div><input class="fixture-input" type="text" placeholder="Name"></div>
+</div>
+<div class="lineup-section">
+<div class="section-header"><div class="section-title">Squad</div><div class="section-line"></div></div>
+<div class="players-grid" id="players-grid"></div>
+</div>
+<div class="divider"></div>
+<div class="sponsors-section">
+<div class="section-header" style="margin-bottom:8px;"><div class="section-title">Sponsors</div><div class="section-line"></div></div>
+<div class="sponsors-grid" id="sponsors-grid"></div>
+</div>
+<div class="footer">
+<div class="footer-club">Vale of Leven F&amp;A Club</div>
+<input class="footer-season-input" type="text" value="Season 2026/27">
+</div>
+</div>
+<div class="actions">
+<button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+<button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+</div>
+<script>
+ const grid = document.getElementById('players-grid');
+ for (let i = 1; i <= 16; i++) {
+   const row = document.createElement('div');
+   row.className = 'player-row';
+   row.innerHTML = `<div class="player-number">${i}</div><input class="player-name-input" type="text" placeholder="Name" id="p${i}">`;
+   grid.appendChild(row);
+ }
+ const sg = document.getElementById('sponsors-grid');
+ for (let i = 1; i <= 4; i++) {
+   const slot = document.createElement('div');
+   slot.className = 'sponsor-slot';
+slot.id = `ss${i}`;
+   slot.innerHTML = `<div class="sponsor-icon">🏷</div><div class="sponsor-placeholder-text">Sponsor ${i}<br>Tap to upload</div><input type="file" accept="image/*" onchange="loadSponsor(event,${i})">`;
+   sg.appendChild(slot);
+ }
+ function loadSponsor(event, idx) {
+   const file = event.target.files[0];
+   if (!file) return;
+   const r = new FileReader();
+   r.onload = e => {
+     const slot = document.getElementById(`ss${idx}`);
+     slot.style.background = 'none';
+     slot.style.border = 'none';
+     slot.innerHTML = `<img src="${e.target.result}" alt="Sponsor ${idx}" style="width:100%;height:100%;object-fit:contain;padding:0;"><input type="file" accept="image/*" onchange="loadSponsor(event,${idx})" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;">`;
+   };
+   r.readAsDataURL(file);
+ }
+ function clearAll() {
+   document.querySelectorAll('input[type="text"]').forEach(el => {
+     el.value = el.classList.contains('footer-season-input') ? 'Season 2026/27' : '';
+   });
+   for (let i = 1; i <= 4; i++) {
+     const slot = document.getElementById(`ss${i}`);
+     slot.style.background = '';
+     slot.style.border = '';
+     slot.innerHTML = `<div class="sponsor-icon">🏷</div><div class="sponsor-placeholder-text">Sponsor ${i}<br>Tap to upload</div><input type="file" accept="image/*" onchange="loadSponsor(event,${i})">`;
+   }
+ }
+</script>
+</body>
+</html>
